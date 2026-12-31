@@ -14,12 +14,12 @@ describe("Phase 9B — All 10 Templates Binary PDF & DOCX Verification", () => {
         const doc = createDemoCVDocument(templateId);
         const { buffer, filename } = await generateCVPdfBuffer(doc);
 
-        expect(filename).toBe("Nadia_Rahman_CV.pdf");
+        expect(filename).toBe("Tanvir_Even_CV.pdf");
         expect(buffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
 
         const extracted = await extractText(new Uint8Array(buffer), { mergePages: true });
         expect(extracted.totalPages).toBeGreaterThanOrEqual(1);
-        expect(extracted.text).toContain("Nadia Rahman");
+        expect(extracted.text).toContain("Tanvir Even");
         expect(extracted.text).toContain("Lead Frontend Engineer");
         expect(extracted.text).toContain("University of Leeds");
       }
@@ -34,7 +34,7 @@ describe("Phase 9B — All 10 Templates Binary PDF & DOCX Verification", () => {
         const doc = createDemoCVDocument(templateId);
         const { buffer, filename } = await generateCVDocxBuffer(doc);
 
-        expect(filename).toBe("Nadia_Rahman_CV.docx");
+        expect(filename).toBe("Tanvir_Even_CV.docx");
         expect(buffer[0]).toBe(0x50); // P
         expect(buffer[1]).toBe(0x4b); // K
 
@@ -42,9 +42,9 @@ describe("Phase 9B — All 10 Templates Binary PDF & DOCX Verification", () => {
         const documentXml = (await zip.file("word/document.xml")?.async("string")) ?? "";
         const relsXml = (await zip.file("word/_rels/document.xml.rels")?.async("string")) ?? "";
 
-        expect(documentXml).toContain("Nadia Rahman");
+        expect(documentXml).toContain("Tanvir Even");
         expect(documentXml).toContain("Lead Frontend Engineer");
-        expect(relsXml).toContain("https://github.com/nadia-rahman-demo");
+        expect(relsXml).toContain("https://github.com/tanvir-even-demo");
 
         if (templateId === "tech") {
           expect(documentXml).toContain("// WORK EXPERIENCE");

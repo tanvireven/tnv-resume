@@ -59,6 +59,6 @@ describe("Phase 6 — Paginated Live Preview Controls & Fullscreen Modal", () =>
     const pageEl = container.querySelector('[data-preview-page="1"]');
     expect(pageEl).toHaveAttribute("data-template-id", "creative");
     expect(pageEl).toHaveAttribute("data-template-layout", "two-column");
-    expect(pageEl?.textContent).toContain("Nadia Rahman");
+    expect(pageEl?.textContent).toContain("Tanvir Even");
   });
 });

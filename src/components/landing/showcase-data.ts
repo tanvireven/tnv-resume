@@ -107,14 +107,14 @@ export const SHOWCASE_TEMPLATES: readonly ShowcaseTemplateItem[] = [
 ] as const;
 
 export const FICTIONAL_DEMO_PROFILE = {
-  fullName: "Nadia Rahman",
+  fullName: "Tanvir Even",
   headline: "Senior Full-Stack Software Engineer",
-  email: "nadia.rahman@example.com",
-  phone: "+44 20 7946 0182",
-  location: "London, United Kingdom",
-  website: "nadiarahman.example",
-  github: "github.com/nadia-demo",
-  linkedin: "linkedin.com/in/nadia-demo",
+  email: "tanvir.even@example.com",
+  phone: "+8801700000000",
+  location: "Rajshahi, Bangladesh",
+  website: "tanvireven.example",
+  github: "github.com/tanvir-even-demo",
+  linkedin: "linkedin.com/in/tanvir-even-demo",
   summary:
     "Software engineer with 6+ years building reliable TypeScript web platforms, relational data pipelines, and accessible design systems for regulated fintech and logistics teams.",
   experience: [

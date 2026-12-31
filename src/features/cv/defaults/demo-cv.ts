@@ -11,20 +11,20 @@ import {
  */
 export function createDemoCVDocument(templateId: TemplateId = "modern"): CVDocument {
   return {
-    id: "cv_demo_nadia_rahman",
+    id: "cv_demo_tanvir_even",
     schemaVersion: CV_SCHEMA_VERSION,
     personalInfo: {
-      fullName: "Nadia Rahman",
+      fullName: "Tanvir Even",
       headline: "Senior Full-Stack Software Engineer",
-      email: "nadia.rahman@example.com",
-      phone: "+44 20 7946 0182",
+      email: "tanvir.even@example.com",
+      phone: "+8801700000000",
       address: "",
-      city: "London",
-      country: "United Kingdom",
-      postalCode: "EC2A 4NE",
-      website: "https://nadiarahman.example",
-      linkedin: "https://linkedin.com/in/nadia-rahman-demo",
-      github: "https://github.com/nadia-rahman-demo",
+      city: "Rajshahi",
+      country: "Bangladesh",
+      postalCode: "",
+      website: "https://tanvireven.example",
+      linkedin: "https://linkedin.com/in/tanvir-even-demo",
+      github: "https://github.com/tanvir-even-demo",
       portfolio: "",
       customLinks: [],
       photo: null,
@@ -119,7 +119,7 @@ export function createDemoCVDocument(templateId: TemplateId = "modern"): CVDocum
         endDate: { year: null, month: null },
         isCurrent: true,
         projectUrl: "https://ledgerflow.example",
-        githubUrl: "https://github.com/nadia-rahman-demo/ledgerflow",
+        githubUrl: "https://github.com/tanvir-even-demo/ledgerflow",
         description:
           "Open-source CSV-to-ledger reconciliation utility enforcing strict schema validation and idempotent batch imports.",
         highlights: [

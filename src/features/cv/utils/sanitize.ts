@@ -52,7 +52,7 @@ export function formatDisplayUrl(rawInput: string): string {
 
 /**
  * Sanitizes a user's full name into an OS-safe download filename.
- * Example: "Nadia Rahman" + "pdf" -> "Nadia_Rahman_CV.pdf"
+ * Example: "Tanvir Even" + "pdf" -> "Tanvir_Even_CV.pdf"
  */
 export function sanitizeFilename(
   fullName: string,

@@ -34,7 +34,7 @@ describe("Phase 5 — Core 3 Template Rendering & Gallery Tests", () => {
       "data-template-layout",
       "single-column"
     );
-    expect(classicEl.textContent).toContain("Nadia Rahman");
+    expect(classicEl.textContent).toContain("Tanvir Even");
 
     const { container: modernEl } = render(<RenderHtmlTemplate viewModel={modernVm} />);
     expect(modernEl.querySelector('[data-template-id="modern"]')).toHaveAttribute(

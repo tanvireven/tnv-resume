@@ -54,12 +54,14 @@ describe("Phase 3 — Sanitization & WCAG Contrast Utilities", () => {
   it("blocks unsafe URL schemes and normalizes bare domains", () => {
     expect(sanitizeUrl("javascript:alert(1)")).toBeNull();
     expect(sanitizeUrl("data:text/html,<script>alert(1)</script>")).toBeNull();
-    expect(sanitizeUrl("github.com/nadia-demo")).toBe("https://github.com/nadia-demo");
-    expect(formatDisplayUrl("https://www.github.com/nadia-demo/")).toBe("github.com/nadia-demo");
+    expect(sanitizeUrl("github.com/tanvir-even-demo")).toBe("https://github.com/tanvir-even-demo");
+    expect(formatDisplayUrl("https://www.github.com/tanvir-even-demo/")).toBe(
+      "github.com/tanvir-even-demo"
+    );
   });
 
   it("sanitizes filenames safely across accents and illegal OS characters", () => {
-    expect(sanitizeFilename("Nadia Rahman", "pdf")).toBe("Nadia_Rahman_CV.pdf");
+    expect(sanitizeFilename("Tanvir Even", "pdf")).toBe("Tanvir_Even_CV.pdf");
     expect(sanitizeFilename('José <Admin> / "Test":*?', "docx")).toBe("Jose_Admin_Test_CV.docx");
     expect(sanitizeFilename("   ", "json", "Backup")).toBe("TNV_Resume_Backup.json");
   });
@@ -81,7 +83,7 @@ describe("Phase 3 — Normalized ViewModel & JSON Backup Portability", () => {
     const vm = buildNormalizedCV(demo);
 
     expect(vm.hasAnyContent).toBe(true);
-    expect(vm.personalInfo.fullName).toBe("Nadia Rahman");
+    expect(vm.personalInfo.fullName).toBe("Tanvir Even");
     expect(vm.sections.some((s) => s.key === "experience")).toBe(true);
     expect(vm.sections.some((s) => s.key === "publications")).toBe(false);
     expect(formatDateRange({ year: 2023, month: 3 }, { year: null, month: null }, true)).toBe(
@@ -96,7 +98,7 @@ describe("Phase 3 — Normalized ViewModel & JSON Backup Portability", () => {
 
     expect(imported.ok).toBe(true);
     if (imported.ok) {
-      expect(imported.document.personalInfo.fullName).toBe("Nadia Rahman");
+      expect(imported.document.personalInfo.fullName).toBe("Tanvir Even");
       expect(imported.document.templateId).toBe("executive");
     }
 
@@ -172,7 +174,7 @@ describe("Phase 3 — In-Memory Zustand Store & Undo/Redo", () => {
 
     store.loadDemoData("tech");
     expect(useCVStore.getState().isDemoData).toBe(true);
-    expect(useCVStore.getState().document.personalInfo.fullName).toBe("Nadia Rahman");
+    expect(useCVStore.getState().document.personalInfo.fullName).toBe("Tanvir Even");
 
     store.clearCV();
     expect(useCVStore.getState().isDemoData).toBe(false);

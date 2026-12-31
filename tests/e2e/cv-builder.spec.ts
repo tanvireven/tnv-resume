@@ -142,7 +142,7 @@ test.describe("Phase 10 — TNV Resume End-to-End User Journey", () => {
 
     // Switch to Preview tab
     await page.getByRole("tab", { name: /^Preview$/i }).click();
-    await expect(page.locator('[data-preview-page="1"]')).toContainText("Nadia Rahman");
+    await expect(page.locator('[data-preview-page="1"]')).toContainText("Tanvir Even");
 
     // Switch to Customize tab
     await page.getByRole("tab", { name: /^Customize$/i }).click();

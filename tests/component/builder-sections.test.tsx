@@ -104,7 +104,7 @@ describe("Phase 4 — Builder Section Component Tests", () => {
 
   it("reorders sections via keyboard buttons, toggles visibility, and confirms section reset", async () => {
     const user = userEvent.setup();
-    useCVStore.getState().updatePersonalInfo({ fullName: "Nadia Rahman" });
+    useCVStore.getState().updatePersonalInfo({ fullName: "Tanvir Even" });
     render(<SectionSidebar />);
 
     const initialOrder = [...useCVStore.getState().document.sectionOrder];

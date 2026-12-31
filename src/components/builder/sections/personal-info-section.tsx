@@ -147,7 +147,7 @@ export function PersonalInfoSection() {
         <FieldWrapper id="personal-fullName" label="Full name" className="sm:col-span-2">
           <Input
             id="personal-fullName"
-            placeholder="e.g., Nadia Rahman"
+            placeholder="e.g., Tanvir Even"
             value={personalInfo.fullName}
             onChange={(event) =>
               updatePersonalInfo({ fullName: event.target.value }, "personal:fullName")
@@ -188,7 +188,7 @@ export function PersonalInfoSection() {
           <Input
             id="personal-phone"
             type="tel"
-            placeholder="+44 20 7946 0182"
+            placeholder="+8801700000000"
             value={personalInfo.phone}
             onChange={(event) =>
               updatePersonalInfo({ phone: event.target.value }, "personal:phone")
@@ -206,7 +206,7 @@ export function PersonalInfoSection() {
           <FieldWrapper id="personal-city" label="City">
             <Input
               id="personal-city"
-              placeholder="London"
+              placeholder="Rajshahi"
               value={personalInfo.city}
               onChange={(event) =>
                 updatePersonalInfo({ city: event.target.value }, "personal:city")
@@ -217,7 +217,7 @@ export function PersonalInfoSection() {
           <FieldWrapper id="personal-country" label="Country">
             <Input
               id="personal-country"
-              placeholder="United Kingdom"
+              placeholder="Bangladesh"
               value={personalInfo.country}
               onChange={(event) =>
                 updatePersonalInfo({ country: event.target.value }, "personal:country")
@@ -239,7 +239,7 @@ export function PersonalInfoSection() {
           <FieldWrapper id="personal-postalCode" label="Postal code (optional)">
             <Input
               id="personal-postalCode"
-              placeholder="EC2A 4NE"
+              placeholder="6000"
               value={personalInfo.postalCode}
               onChange={(event) =>
                 updatePersonalInfo({ postalCode: event.target.value }, "personal:postalCode")

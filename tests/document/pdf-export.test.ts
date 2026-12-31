@@ -25,12 +25,12 @@ describe("Phase 8A — Real Binary PDF Export Verification", () => {
       const demo = createDemoCVDocument(templateId);
       const { buffer, filename } = await generateCVPdfBuffer(demo);
 
-      expect(filename).toBe("Nadia_Rahman_CV.pdf");
+      expect(filename).toBe("Tanvir_Even_CV.pdf");
       const info = await inspectPdf(buffer);
 
       expect(info.header).toBe("%PDF-");
       expect(info.totalPages).toBeGreaterThanOrEqual(1);
-      expect(info.text).toContain("Nadia Rahman");
+      expect(info.text).toContain("Tanvir Even");
       expect(info.text).toContain("Lead Frontend Engineer");
       expect(info.text).toContain("University of Leeds");
       expect(info.text).toContain("LedgerFlow Open CLI");

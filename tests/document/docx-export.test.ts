@@ -37,16 +37,16 @@ describe("Phase 8B — Real Binary Word DOCX Export Verification", () => {
       const demo = createDemoCVDocument(templateId);
       const { buffer, filename } = await generateCVDocxBuffer(demo);
 
-      expect(filename).toBe("Nadia_Rahman_CV.docx");
+      expect(filename).toBe("Tanvir_Even_CV.docx");
       const info = await inspectDocx(buffer);
 
       expect(info.isZip).toBe(true);
       expect(info.contentTypes).toContain("wordprocessingml.document.main+xml");
-      expect(info.documentXml).toContain("Nadia Rahman");
+      expect(info.documentXml).toContain("Tanvir Even");
       expect(info.documentXml).toContain("Lead Frontend Engineer");
       expect(info.documentXml).toContain("University of Leeds");
       expect(info.documentXml).toContain("LedgerFlow Open CLI");
-      expect(info.relsXml).toContain("https://github.com/nadia-rahman-demo");
+      expect(info.relsXml).toContain("https://github.com/tanvir-even-demo");
 
       if (templateId === "creative") {
         // Two-column template defaults to native borderless Word table layout
@@ -61,7 +61,7 @@ describe("Phase 8B — Real Binary Word DOCX Export Verification", () => {
     const info = await inspectDocx(buffer);
 
     expect(info.isZip).toBe(true);
-    expect(info.documentXml).toContain("Nadia Rahman");
+    expect(info.documentXml).toContain("Tanvir Even");
     expect(info.documentXml).not.toContain("<w:tbl>");
   });
 
