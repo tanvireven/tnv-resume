@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fc;
+  --foreground: #171a23;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f9;
+  --text-secondary: #586074;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+  --accent-soft: #eef2ff;
+  --accent-soft-foreground: #3730a3;
+  --success: #166534;
+  --warning: #92400e;
+  --error: #b91c1c;
+  --ring: #4f46e5;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #111318;
+  --foreground: #f3f4f6;
+  --surface: #1a1d24;
+  --surface-muted: #222630;
+  --text-secondary: #9ca3af;
+  --border: #2a2f3b;
+  --border-strong: #3a4152;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+  --accent-soft: #1e1f3a;
+  --accent-soft-foreground: #c7d2fe;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --ring: #818cf8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-doc-inter: var(--font-inter), sans-serif;
+  --font-doc-source: var(--font-source-sans-3), sans-serif;
+  --font-doc-lora: var(--font-lora), serif;
+  --font-doc-baskerville: var(--font-libre-baskerville), serif;
+  --font-doc-jakarta: var(--font-plus-jakarta-sans), sans-serif;
+  --font-doc-mono: var(--font-jetbrains-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .cv-print-root {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .cv-print-sheet-wrapper {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .cv-print-sheet-wrapper:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .cv-print-sheet {
+    width: auto !important;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .cv-print-sheet-inner {
+    transform: none !important;
+  }
 }
