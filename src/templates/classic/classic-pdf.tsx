@@ -42,7 +42,7 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
           wrap={false}
           style={{
             alignItems: isCentered ? "center" : "flex-start",
-            paddingBottom: 10,
+            paddingBottom: 12,
             borderBottomWidth: layout.showDividers ? 1.5 : 0,
             borderBottomColor: colors.primary,
           }}
@@ -54,6 +54,7 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
                 fontSize: tokens.nameSizePt,
                 fontWeight: tokens.headingWeight,
                 color: colors.heading,
+                lineHeight: 1.22,
                 textAlign: isCentered ? "center" : "left",
               }}
             >
@@ -64,10 +65,11 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
           {personalInfo.headline ? (
             <Text
               style={{
-                marginTop: 2,
+                marginTop: 5,
                 fontSize: tokens.headlineSizePt,
                 fontWeight: 500,
                 color: colors.primary,
+                lineHeight: 1.3,
                 textAlign: isCentered ? "center" : "left",
               }}
             >
@@ -78,9 +80,10 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
           {contactParts.length > 0 ? (
             <Text
               style={{
-                marginTop: 5,
+                marginTop: 6,
                 fontSize: tokens.metaSizePt,
                 color: colors.muted,
+                lineHeight: 1.35,
                 textAlign: isCentered ? "center" : "left",
               }}
             >
@@ -95,7 +98,7 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
                 flexWrap: "wrap",
                 justifyContent: isCentered ? "center" : "flex-start",
                 gap: 8,
-                marginTop: 3,
+                marginTop: 4,
               }}
             >
               {personalInfo.links.map((link) => (
@@ -106,6 +109,7 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
                     fontSize: tokens.metaSizePt,
                     color: colors.primary,
                     textDecoration: "underline",
+                    lineHeight: 1.3,
                   }}
                 >
                   {link.displayText}
@@ -120,6 +124,7 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
                 marginTop: 4,
                 fontSize: Math.max(8, tokens.metaSizePt - 0.5),
                 color: colors.muted,
+                lineHeight: 1.3,
                 textAlign: isCentered ? "center" : "left",
               }}
             >
@@ -143,18 +148,20 @@ export function ClassicPdfDocument({ viewModel }: ClassicPdfDocumentProps) {
         ) : null}
 
         {/* Sections */}
-        <View style={{ marginTop: 14 }}>
-          {sections.map((section, idx) => (
-            <PdfSectionBlock
-              key={section.key}
-              section={section}
-              customization={customization}
-              tokens={tokens}
-              variant="classic"
-              isFirst={idx === 0}
-            />
-          ))}
-        </View>
+        {sections.length > 0 ? (
+          <View style={{ marginTop: 14 }}>
+            {sections.map((section, idx) => (
+              <PdfSectionBlock
+                key={section.key}
+                section={section}
+                customization={customization}
+                tokens={tokens}
+                variant="classic"
+                isFirst={idx === 0}
+              />
+            ))}
+          </View>
+        ) : null}
       </Page>
     </Document>
   );
